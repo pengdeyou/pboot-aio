@@ -1,0 +1,14 @@
+## 4.16.0
+
+-   Fork of AnyIO 4.16.0. The module lives at ``pboot.aio``; every public and
+    internal absolute reference was rewritten, including the backend import in
+    `_core/_eventloop.py` and the selector-thread imports in
+    `_backends/_asyncio.py`.
+-   ``typing_extensions`` is replaced by ``pboot.typing`` (the ``pboot-typing``
+    distribution), which is byte-identical to typing_extensions 4.16.0.
+-   ``exceptiongroup`` is gone: this fork requires Python 3.11 or newer, where
+    exception groups are built in.
+-   ``idna`` is now an extra (``pboot-aio[idna]``). It is only imported when a
+    host name is not pure ASCII, so plain sockets need nothing extra.
+-   The pytest plugin registers as ``pboot_aio`` and keeps the upstream fixture
+    and marker names (``anyio_backend``, ``anyio_backend_name``, ...).

@@ -1,0 +1,73 @@
+[project]
+name = "pboot-aio"
+version = "4.16.0"
+description = "The AnyIO 4.16.0 fork that ships with pboot, under the pboot namespace."
+readme = "README.rst"
+license = "MIT"
+license-files = ["LICENSE.md"]
+maintainers = [{name = "pboot-org"}]
+classifiers = [
+    "Development Status :: 5 - Production/Stable",
+    "Framework :: AnyIO",
+    "Intended Audience :: Developers",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python",
+    "Programming Language :: Python :: 3",
+    "Topic :: Software Development :: Libraries :: Python Modules",
+    "Typing :: Typed",
+]
+requires-python = ">=3.11"
+dependencies = [
+    "pboot-typing>=1.1.0",
+]
+
+[project.optional-dependencies]
+# Only needed to resolve non-ASCII host names (IDNA 2008 / UTS #46).
+idna = ["idna>=2.8"]
+trio = ["trio>=0.32.0"]
+
+[project.entry-points.pytest11]
+pboot_aio = "pboot.aio.pytest_plugin"
+
+[dependency-groups]
+test = [
+    "blockbuster>=1.5.29",
+    "hypothesis>=4.18.2",
+    "psutil>=5.9",
+    "pytest>=9.0",
+    "pytest-mock>=3.14",
+    "pytest-timeout>=2.4.0",
+    "trio>=0.32.0",
+    "trustme>=1.0.0",
+    "truststore>=0.9.1",
+    "uvloop>=0.22.1; platform_python_implementation == 'CPython' and platform_system != 'Windows'",
+]
+
+[project.urls]
+Source = "https://gitee.com/pboot-org/pboot-aio"
+Homepage = "https://gitee.com/pboot-org/pboot"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.version]
+path = "src/pboot/aio/__init__.py"
+
+[tool.hatch.build.targets.wheel]
+only-include = ["src/pboot/aio"]
+sources = ["src"]
+
+[tool.hatch.build.targets.sdist]
+include = ["src", "tests", "README.rst", "CHANGES.md", "LICENSE.md", "pyproject.toml"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"
+filterwarnings = [
+    "error",
+    "ignore::DeprecationWarning:test_streams",
+]
+markers = [
+    "network: marks tests that require network access",
+]
