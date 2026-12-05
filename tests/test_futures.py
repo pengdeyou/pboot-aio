@@ -4,7 +4,7 @@ from typing import Any
 
 import pytest
 
-from pboot.aio import (
+from pboot_web.aio import (
     Future,
     FutureAlreadyFinished,
     FutureCancelled,
@@ -13,7 +13,7 @@ from pboot.aio import (
     TaskCancelled,
     create_task_group,
 )
-from pboot.aio.lowlevel import checkpoint
+from pboot_web.aio.lowlevel import checkpoint
 
 
 async def test_result() -> None:

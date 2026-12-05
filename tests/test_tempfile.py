@@ -9,7 +9,7 @@ from unittest.mock import patch
 
 import pytest
 
-from pboot.aio import (
+from pboot_web.aio import (
     CancelScope,
     NamedTemporaryFile,
     SpooledTemporaryFile,
@@ -22,7 +22,7 @@ from pboot.aio import (
     mkdtemp,
     mkstemp,
 )
-from pboot.aio.lowlevel import checkpoint
+from pboot_web.aio.lowlevel import checkpoint
 
 
 class TestTemporaryFile:
@@ -73,7 +73,7 @@ class TestSpooledTemporaryFile:
             await stf.write(b"hello world")
             await stf.seek(5)
             with CancelScope() as scope:
-                with patch("pboot.aio._core._tempfile.tempfile.TemporaryFile", create):
+                with patch("pboot_web.aio._core._tempfile.tempfile.TemporaryFile", create):
                     await stf.rollover()
 
             assert stf._rolled
@@ -183,7 +183,7 @@ class TestTemporaryDirectory:
             return directory
 
         with CancelScope() as scope:
-            with patch("pboot.aio._core._tempfile.tempfile.TemporaryDirectory", create):
+            with patch("pboot_web.aio._core._tempfile.tempfile.TemporaryDirectory", create):
                 async with manager:
                     await checkpoint()
 

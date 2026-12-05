@@ -5,7 +5,7 @@ from typing import TYPE_CHECKING, NoReturn
 
 import pytest
 
-from pboot.aio import (
+from pboot_web.aio import (
     BrokenResourceError,
     CancelScope,
     ClosedResourceError,
@@ -15,7 +15,7 @@ from pboot.aio import (
     create_task_group,
     wait_all_tasks_blocked,
 )
-from pboot.aio.streams.memory import (
+from pboot_web.aio.streams.memory import (
     MemoryObjectReceiveStream,
     MemoryObjectSendStream,
     _MemoryObjectItemReceiver,
@@ -24,7 +24,7 @@ from pboot.aio.streams.memory import (
 from ..conftest import asyncio_params
 
 if TYPE_CHECKING:
-    from pboot.aio.abc import ObjectReceiveStream, ObjectSendStream, TaskStatus
+    from pboot_web.aio.abc import ObjectReceiveStream, ObjectSendStream, TaskStatus
 
 
 def test_invalid_max_buffer() -> None:

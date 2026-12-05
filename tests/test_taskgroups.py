@@ -18,8 +18,8 @@ import pytest
 from pytest import FixtureRequest, MonkeyPatch
 from pytest_mock import MockerFixture
 
-import pboot.aio as anyio
-from pboot.aio import (
+import pboot_web.aio as anyio
+from pboot_web.aio import (
     TASK_STATUS_IGNORED,
     CancelScope,
     Event,
@@ -40,12 +40,12 @@ from pboot.aio import (
     sleep_forever,
     wait_all_tasks_blocked,
 )
-from pboot.aio.lowlevel import checkpoint
+from pboot_web.aio.lowlevel import checkpoint
 
 from .conftest import asyncio_params, no_other_refs
 
 if TYPE_CHECKING:
-    from pboot.aio.abc import TaskGroup, TaskStatus
+    from pboot_web.aio.abc import TaskGroup, TaskStatus
 
 if sys.version_info < (3, 11):
     from exceptiongroup import BaseExceptionGroup, ExceptionGroup
@@ -373,7 +373,7 @@ async def test_propagate_native_cancellation_from_taskgroup() -> None:
 async def test_cancel_with_nested_task_groups() -> None:
     """Regression test for #695."""
 
-    from pboot.aio._backends import _asyncio
+    from pboot_web.aio._backends import _asyncio
 
     class EditableCancelScope(_asyncio.CancelScope):
         pass
@@ -430,7 +430,7 @@ async def test_no_spin_on_done_task_in_cancel_scope(mocker: MockerFixture) -> No
     finished task as still cancellable and reschedule itself via ``call_soon``
     forever, pinning the event loop at 100% CPU.
     """
-    from pboot.aio._backends import _asyncio
+    from pboot_web.aio._backends import _asyncio
 
     # To allow the mocker to override a @final class
     class EditableCancelScope(_asyncio.CancelScope):

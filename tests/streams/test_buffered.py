@@ -2,19 +2,19 @@ from __future__ import annotations
 
 import pytest
 
-from pboot.aio import (
+from pboot_web.aio import (
     ClosedResourceError,
     EndOfStream,
     IncompleteRead,
     create_memory_object_stream,
 )
-from pboot.aio.abc import ObjectStream, ObjectStreamConnectable
-from pboot.aio.streams.buffered import (
+from pboot_web.aio.abc import ObjectStream, ObjectStreamConnectable
+from pboot_web.aio.streams.buffered import (
     BufferedByteReceiveStream,
     BufferedByteStream,
     BufferedConnectable,
 )
-from pboot.aio.streams.stapled import StapledObjectStream
+from pboot_web.aio.streams.stapled import StapledObjectStream
 
 
 async def test_receive_skips_empty_messages() -> None:

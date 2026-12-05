@@ -7,14 +7,14 @@ from typing import TypeVar
 
 import pytest
 
-from pboot.aio import ClosedResourceError, EndOfStream
-from pboot.aio.abc import (
+from pboot_web.aio import ClosedResourceError, EndOfStream
+from pboot_web.aio.abc import (
     ByteReceiveStream,
     ByteSendStream,
     ObjectReceiveStream,
     ObjectSendStream,
 )
-from pboot.aio.streams.stapled import StapledByteStream, StapledObjectStream
+from pboot_web.aio.streams.stapled import StapledByteStream, StapledObjectStream
 
 
 @dataclass

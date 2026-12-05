@@ -10,14 +10,14 @@ from unittest.mock import Mock
 import pytest
 from pytest import MonkeyPatch
 
-from pboot.aio import (
+from pboot_web.aio import (
     CancelScope,
     create_task_group,
     fail_after,
     to_process,
     wait_all_tasks_blocked,
 )
-from pboot.aio.abc import Process
+from pboot_web.aio.abc import Process
 
 
 async def test_run_sync_in_process_pool() -> None:

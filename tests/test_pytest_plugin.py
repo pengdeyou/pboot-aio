@@ -8,10 +8,10 @@ import pytest
 from _pytest.logging import LogCaptureFixture
 from _pytest.pytester import Pytester
 
-from pboot.aio import get_available_backends
+from pboot_web.aio import get_available_backends
 
 if TYPE_CHECKING:
-    from pboot.aio.pytest_plugin import FreePortFactory
+    from pboot_web.aio.pytest_plugin import FreePortFactory
 
 pytestmark = [
     pytest.mark.filterwarnings(
@@ -29,8 +29,8 @@ def test_plugin(testdir: Pytester) -> None:
         from contextvars import ContextVar
         import pytest
 
-        from pboot.aio import sleep
-        from pboot.aio._core._eventloop import current_async_library
+        from pboot_web.aio import sleep
+        from pboot_web.aio._core._eventloop import current_async_library
 
         var = ContextVar("var")
 
@@ -60,8 +60,8 @@ def test_plugin(testdir: Pytester) -> None:
         import pytest
         from hypothesis import strategies, given
 
-        from pboot.aio import get_all_backends, sleep
-        from pboot.aio._core._eventloop import current_async_library
+        from pboot_web.aio import get_all_backends, sleep
+        from pboot_web.aio._core._eventloop import current_async_library
 
 
         @pytest.mark.anyio
@@ -220,7 +220,7 @@ def test_autouse_async_fixture(testdir: Pytester) -> None:
         """
         import pytest
 
-        from pboot.aio import get_all_backends, sleep
+        from pboot_web.aio import get_all_backends, sleep
 
 
         def test_autouse_backend(autouse_backend_name):
@@ -238,7 +238,7 @@ def test_cancel_scope_in_asyncgen_fixture(testdir: Pytester) -> None:
         """
         import pytest
 
-        from pboot.aio import create_task_group, sleep
+        from pboot_web.aio import create_task_group, sleep
 
 
         @pytest.fixture
@@ -265,7 +265,7 @@ def test_module_scoped_task_group_fixture(testdir: Pytester) -> None:
         """
         import pytest
 
-        from pboot.aio import (
+        from pboot_web.aio import (
             CancelScope,
             create_memory_object_stream,
             create_task_group,
@@ -323,7 +323,7 @@ def test_async_fixture_teardown_after_sync_test(testdir: Pytester) -> None:
         """
         import pytest
 
-        from pboot.aio import create_task_group, sleep
+        from pboot_web.aio import create_task_group, sleep
 
         @pytest.fixture(scope="session")
         def anyio_backend():
@@ -437,7 +437,7 @@ def test_hypothesis_multiple_backends(testdir: Pytester) -> None:
         from hypothesis import given
         from hypothesis.strategies import just
 
-        from pboot.aio._core._eventloop import current_async_library
+        from pboot_web.aio._core._eventloop import current_async_library
 
 
         @pytest.mark.anyio
@@ -458,7 +458,7 @@ def test_hypothesis_multiple_backends_in_class(testdir: Pytester) -> None:
         from hypothesis import given
         from hypothesis.strategies import just
 
-        from pboot.aio._core._eventloop import current_async_library
+        from pboot_web.aio._core._eventloop import current_async_library
 
 
         class TestHypothesis:
@@ -479,7 +479,7 @@ def test_debugger_exit_in_taskgroup(testdir: Pytester, anyio_backend_name: str) 
         f"""
         import pytest
         from _pytest.outcomes import Exit
-        from pboot.aio import create_task_group
+        from pboot_web.aio import create_task_group
 
         @pytest.fixture
         def anyio_backend():
@@ -503,7 +503,7 @@ def test_keyboardinterrupt_during_test(
     testdir.makepyfile(
         f"""
         import pytest
-        from pboot.aio import create_task_group, sleep
+        from pboot_web.aio import create_task_group, sleep
 
         @pytest.fixture
         def anyio_backend():
@@ -530,7 +530,7 @@ def test_keyboard_interrupt_does_not_resume_test(testdir: Pytester) -> None:
         import asyncio
         import signal
 
-        import pboot.aio as anyio
+        import pboot_web.aio as anyio
         import pytest
 
         @pytest.fixture
@@ -560,7 +560,7 @@ def test_outcome_exception_does_not_discard_runner_task(testdir: Pytester) -> No
     # Regression test for #1179
     testdir.makepyfile(
         """
-        import pboot.aio as anyio
+        import pboot_web.aio as anyio
         import pytest
 
         @pytest.fixture(scope="session")

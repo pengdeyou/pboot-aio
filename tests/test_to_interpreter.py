@@ -7,7 +7,7 @@ from functools import partial
 import pytest
 from pytest import fixture
 
-from pboot.aio import to_interpreter
+from pboot_web.aio import to_interpreter
 
 pytestmark = [
     pytest.mark.skipif(sys.version_info < (3, 13), reason="requires Python 3.13+"),

@@ -7,7 +7,7 @@ from typing import Any, NoReturn
 
 import pytest
 
-from pboot.aio import (
+from pboot_web.aio import (
     CancelScope,
     Event,
     create_task_group,
@@ -17,7 +17,7 @@ from pboot.aio import (
     sleep,
     wait_all_tasks_blocked,
 )
-from pboot.aio.functools import (
+from pboot_web.aio.functools import (
     AsyncCacheInfo,
     AsyncLRUCacheWrapper,
     _LRUMethodWrapper,
@@ -25,12 +25,12 @@ from pboot.aio.functools import (
     lru_cache,
     reduce,
 )
-from pboot.aio.lowlevel import checkpoint
+from pboot_web.aio.lowlevel import checkpoint
 
 if sys.version_info >= (3, 11):
     from typing import assert_type
 else:
-    from pboot.typing import assert_type
+    from pboot_web.typing import assert_type
 
 
 class TestCache:

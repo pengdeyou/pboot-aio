@@ -14,9 +14,9 @@ from typing import Any, NoReturn
 import pytest
 from pytest_mock import MockerFixture
 
-import pboot.aio.to_thread
-import pboot.aio as anyio
-from pboot.aio import (
+import pboot_web.aio.to_thread
+import pboot_web.aio as anyio
+from pboot_web.aio import (
     CapacityLimiter,
     Event,
     create_task_group,
@@ -24,9 +24,9 @@ from pboot.aio import (
     to_thread,
     wait_all_tasks_blocked,
 )
-from pboot.aio._core._eventloop import current_async_library
-from pboot.aio.from_thread import BlockingPortalProvider
-from pboot.aio.lowlevel import checkpoint
+from pboot_web.aio._core._eventloop import current_async_library
+from pboot_web.aio.from_thread import BlockingPortalProvider
+from pboot_web.aio.lowlevel import checkpoint
 
 from .conftest import asyncio_params, no_other_refs
 

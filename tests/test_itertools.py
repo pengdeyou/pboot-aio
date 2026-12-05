@@ -11,8 +11,8 @@ from typing import Any, TypeVar, cast
 
 import pytest
 
-from pboot.aio import CancelScope, create_task_group, get_cancelled_exc_class
-from pboot.aio.itertools import (
+from pboot_web.aio import CancelScope, create_task_group, get_cancelled_exc_class
+from pboot_web.aio.itertools import (
     accumulate,
     batched,
     chain,
@@ -34,7 +34,7 @@ from pboot.aio.itertools import (
     tee,
     zip_longest,
 )
-from pboot.aio.lowlevel import (
+from pboot_web.aio.lowlevel import (
     cancel_shielded_checkpoint,
     checkpoint,
     checkpoint_if_cancelled,

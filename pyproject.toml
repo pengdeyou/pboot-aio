@@ -1,7 +1,7 @@
 [project]
 name = "pboot-aio"
-version = "4.16.1"
-description = "The AnyIO 4.16.0 fork that ships with pboot, under the pboot namespace."
+version = "5.0.0"
+description = "The AnyIO 4.16.0 fork that ships with pboot-web, under the pboot-web namespace."
 readme = "README.rst"
 license = "MIT"
 license-files = ["LICENSE.md"]
@@ -18,7 +18,7 @@ classifiers = [
 ]
 requires-python = ">=3.11"
 dependencies = [
-    "pboot-typing>=1.1.0",
+    "pboot-typing>=2.0.0",
 ]
 
 [project.optional-dependencies]
@@ -27,7 +27,7 @@ idna = ["idna>=2.8"]
 trio = ["trio>=0.32.0"]
 
 [project.entry-points.pytest11]
-pboot_aio = "pboot.aio.pytest_plugin"
+pboot_aio = "pboot_web.aio.pytest_plugin"
 
 [dependency-groups]
 test = [
@@ -52,10 +52,10 @@ requires = ["hatchling"]
 build-backend = "hatchling.build"
 
 [tool.hatch.version]
-path = "src/pboot/aio/__init__.py"
+path = "src/pboot_web/aio/__init__.py"
 
 [tool.hatch.build.targets.wheel]
-only-include = ["src/pboot/aio"]
+only-include = ["src/pboot_web/aio"]
 sources = ["src"]
 
 [tool.hatch.build.targets.sdist]

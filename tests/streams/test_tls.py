@@ -10,7 +10,7 @@ from unittest import mock
 import pytest
 from trustme import CA
 
-from pboot.aio import (
+from pboot_web.aio import (
     BrokenResourceError,
     CancelScope,
     EndOfStream,
@@ -21,15 +21,15 @@ from pboot.aio import (
     create_tcp_listener,
     to_thread,
 )
-from pboot.aio.abc import (
+from pboot_web.aio.abc import (
     AnyByteStream,
     ObjectStream,
     ObjectStreamConnectable,
     SocketAttribute,
     SocketStream,
 )
-from pboot.aio.streams.stapled import StapledObjectStream
-from pboot.aio.streams.tls import TLSAttribute, TLSConnectable, TLSListener, TLSStream
+from pboot_web.aio.streams.stapled import StapledObjectStream
+from pboot_web.aio.streams.tls import TLSAttribute, TLSConnectable, TLSListener, TLSStream
 
 
 class TestTLSStream:
@@ -538,7 +538,7 @@ class TestTLSListener:
                 records = [
                     record
                     for record in caplog.records
-                    if record.name == "pboot.aio.streams.tls"
+                    if record.name == "pboot_web.aio.streams.tls"
                 ]
                 assert len(records) == 1
                 logged_exc_info = records[0].exc_info

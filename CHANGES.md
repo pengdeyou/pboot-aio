@@ -1,3 +1,7 @@
+## 5.0.0
+
+- Import package renamed to ``pboot_web.aio``.
+
 ## 4.16.1
 
 -   The pytest plugin's command line option is now ``--pboot-aio-mode`` and the
@@ -11,11 +15,11 @@
 
 ## 4.16.0
 
--   Fork of AnyIO 4.16.0. The module lives at ``pboot.aio``; every public and
+-   Fork of AnyIO 4.16.0. The module lives at ``pboot_web.aio``; every public and
     internal absolute reference was rewritten, including the backend import in
     `_core/_eventloop.py` and the selector-thread imports in
     `_backends/_asyncio.py`.
--   ``typing_extensions`` is replaced by ``pboot.typing`` (the ``pboot-typing``
+-   ``typing_extensions`` is replaced by ``pboot_web.typing`` (the ``pboot-typing``
     distribution), which is byte-identical to typing_extensions 4.16.0.
 -   ``exceptiongroup`` is gone: this fork requires Python 3.11 or newer, where
     exception groups are built in.

@@ -15,8 +15,8 @@ import trustme
 from _pytest.fixtures import SubRequest
 from trustme import CA
 
-from pboot.aio import get_all_backends, get_available_backends
-from pboot.aio._core._eventloop import current_async_library
+from pboot_web.aio import get_all_backends, get_available_backends
+from pboot_web.aio._core._eventloop import current_async_library
 
 if TYPE_CHECKING:
     from blockbuster import BlockBuster
@@ -111,7 +111,7 @@ def blockbuster() -> Iterator[BlockBuster | None]:
         return
 
     with blockbuster_ctx(
-        "anyio", excluded_modules=["pboot.aio.pytest_plugin", "pboot.aio._backends._asyncio"]
+        "anyio", excluded_modules=["pboot_web.aio.pytest_plugin", "pboot_web.aio._backends._asyncio"]
     ) as bb:
         bb.functions["socket.socket.accept"].can_block_in(
             "anyio/_core/_asyncio_selector_thread.py", {"get_selector"}

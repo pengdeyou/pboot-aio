@@ -7,7 +7,7 @@ from typing import TYPE_CHECKING, Any
 
 import pytest
 
-from pboot.aio import (
+from pboot_web.aio import (
     CancelScope,
     CapacityLimiter,
     Condition,
@@ -22,12 +22,12 @@ from pboot.aio import (
     to_thread,
     wait_all_tasks_blocked,
 )
-from pboot.aio.lowlevel import checkpoint
+from pboot_web.aio.lowlevel import checkpoint
 
 from .conftest import asyncio_params
 
 if TYPE_CHECKING:
-    from pboot.aio.abc import TaskStatus
+    from pboot_web.aio.abc import TaskStatus
 
 
 class TestLock:

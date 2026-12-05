@@ -6,10 +6,10 @@ from contextlib import AbstractContextManager, nullcontext
 
 import pytest
 
-from pboot.aio import EndOfStream, create_memory_object_stream
-from pboot.aio.abc import ObjectStream, ObjectStreamConnectable
-from pboot.aio.streams.stapled import StapledObjectStream
-from pboot.aio.streams.text import (
+from pboot_web.aio import EndOfStream, create_memory_object_stream
+from pboot_web.aio.abc import ObjectStream, ObjectStreamConnectable
+from pboot_web.aio.streams.stapled import StapledObjectStream
+from pboot_web.aio.streams.text import (
     TextConnectable,
     TextReceiveStream,
     TextSendStream,

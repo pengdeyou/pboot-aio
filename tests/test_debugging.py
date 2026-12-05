@@ -8,8 +8,8 @@ from typing import TYPE_CHECKING, Any, cast
 
 import pytest
 
-import pboot.aio as anyio
-from pboot.aio import (
+import pboot_web.aio as anyio
+from pboot_web.aio import (
     Event,
     TaskInfo,
     create_task_group,
@@ -22,7 +22,7 @@ from pboot.aio import (
 from .conftest import asyncio_params
 
 if TYPE_CHECKING:
-    from pboot.aio.abc import TaskStatus
+    from pboot_web.aio.abc import TaskStatus
 
 get_coro = asyncio.Task.get_coro
 

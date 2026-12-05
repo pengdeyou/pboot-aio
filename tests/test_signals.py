@@ -7,7 +7,7 @@ from collections.abc import AsyncIterable
 
 import pytest
 
-from pboot.aio import create_task_group, fail_after, open_signal_receiver, to_thread
+from pboot_web.aio import create_task_group, fail_after, open_signal_receiver, to_thread
 
 pytestmark = [
     pytest.mark.skipif(

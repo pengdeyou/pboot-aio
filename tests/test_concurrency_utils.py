@@ -5,11 +5,11 @@ from typing import TYPE_CHECKING, Any
 
 import pytest
 
-from pboot.aio import Event, amap, as_completed, gather
-from pboot.aio.lowlevel import checkpoint
+from pboot_web.aio import Event, amap, as_completed, gather
+from pboot_web.aio.lowlevel import checkpoint
 
 if TYPE_CHECKING:
-    from pboot.aio._core._tasks import TaskHandle
+    from pboot_web.aio._core._tasks import TaskHandle
 
 
 async def test_gather_results_in_order() -> None:

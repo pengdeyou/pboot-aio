@@ -1,12 +1,12 @@
 pboot-aio
 =========
 
-The AnyIO 4.16.0 fork that ships with `pboot <https://gitee.com/pboot-org/pboot>`_.
-The API is upstream's, imported from ``pboot.aio`` instead of ``anyio``:
+The AnyIO 4.16.0 fork that ships with `pboot-web <https://gitee.com/pboot-org/pboot>`_.
+The API is upstream's, imported from ``pboot_web.aio`` instead of ``anyio``:
 
 .. code-block:: python
 
-    from pboot.aio import create_task_group, run, sleep
+    from pboot_web.aio import create_task_group, run, sleep
 
 This distribution is what ``pboot-kernel`` runs on. It keeps AnyIO's behaviour
 bit for bit; only the package path and the dependency list differ (see

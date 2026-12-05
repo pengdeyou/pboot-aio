@@ -12,7 +12,7 @@ from typing import Any
 import pytest
 from pytest_mock.plugin import MockerFixture
 
-from pboot.aio import (
+from pboot_web.aio import (
     BrokenResourceError,
     CancelScope,
     ClosedResourceError,
@@ -22,8 +22,8 @@ from pboot.aio import (
     open_process,
     run_process,
 )
-from pboot.aio._core._eventloop import get_async_backend
-from pboot.aio.streams.buffered import BufferedByteReceiveStream
+from pboot_web.aio._core._eventloop import get_async_backend
+from pboot_web.aio.streams.buffered import BufferedByteReceiveStream
 
 
 @pytest.mark.parametrize(

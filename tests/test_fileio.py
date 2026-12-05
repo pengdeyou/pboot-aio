@@ -12,7 +12,7 @@ import pytest
 from _pytest.fixtures import FixtureRequest
 from _pytest.tmpdir import TempPathFactory
 
-from pboot.aio import (
+from pboot_web.aio import (
     AsyncFile,
     CancelScope,
     CapacityLimiter,

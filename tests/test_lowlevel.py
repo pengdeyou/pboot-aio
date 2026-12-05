@@ -4,8 +4,8 @@ from typing import Any
 
 import pytest
 
-from pboot.aio import create_task_group, run
-from pboot.aio.lowlevel import (
+from pboot_web.aio import create_task_group, run
+from pboot_web.aio.lowlevel import (
     RunVar,
     cancel_shielded_checkpoint,
     checkpoint,

@@ -12,7 +12,7 @@ from unittest.mock import AsyncMock
 import pytest
 from pytest import MonkeyPatch
 
-from pboot.aio import current_time, run, sleep, sleep_forever, sleep_until
+from pboot_web.aio import current_time, run, sleep, sleep_forever, sleep_until
 
 from .conftest import return_non_coro_awaitable
 
@@ -23,9 +23,9 @@ fake_current_time = 1620581544.0
 def fake_sleep() -> Generator[AsyncMock, None, None]:
     with (
         mock.patch(
-            "pboot.aio._core._eventloop.current_time", return_value=fake_current_time
+            "pboot_web.aio._core._eventloop.current_time", return_value=fake_current_time
         ),
-        mock.patch("pboot.aio._core._eventloop.sleep", AsyncMock()) as v,
+        mock.patch("pboot_web.aio._core._eventloop.sleep", AsyncMock()) as v,
     ):
         yield v
 
@@ -100,7 +100,7 @@ def test_run_known_but_uninstalled_backend(monkeypatch: MonkeyPatch) -> None:
     async def main() -> None:
         pass
 
-    monkeypatch.setattr("pboot.aio._core._eventloop.BACKENDS", ("asyncio", "somebackend"))
+    monkeypatch.setattr("pboot_web.aio._core._eventloop.BACKENDS", ("asyncio", "somebackend"))
     with pytest.raises(LookupError, match="pip install anyio\\[somebackend\\]"):
         run(main, backend="somebackend")
 

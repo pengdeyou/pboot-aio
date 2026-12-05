@@ -41,7 +41,7 @@ from _pytest.tmpdir import TempPathFactory
 from pytest import FixtureRequest
 from pytest_mock.plugin import MockerFixture
 
-from pboot.aio import (
+from pboot_web.aio import (
     BrokenResourceError,
     BusyResourceError,
     CancelScope,
@@ -77,8 +77,8 @@ from pboot.aio import (
     wait_writable,
     wrap_file,
 )
-from pboot.aio._core._eventloop import get_async_backend
-from pboot.aio.abc import (
+from pboot_web.aio._core._eventloop import get_async_backend
+from pboot_web.aio.abc import (
     AnyByteStream,
     ConnectedUDPSocket,
     ConnectedUNIXDatagramSocket,
@@ -91,9 +91,9 @@ from pboot.aio.abc import (
     UNIXDatagramSocket,
     UNIXSocketStream,
 )
-from pboot.aio.lowlevel import checkpoint
-from pboot.aio.streams.stapled import MultiListener
-from pboot.aio.streams.tls import TLSConnectable, TLSStream
+from pboot_web.aio.lowlevel import checkpoint
+from pboot_web.aio.streams.stapled import MultiListener
+from pboot_web.aio.streams.tls import TLSConnectable, TLSStream
 
 from .conftest import asyncio_params, no_other_refs
 
@@ -103,7 +103,7 @@ if sys.version_info < (3, 11):
 if TYPE_CHECKING:
     from _typeshed import FileDescriptorLike
 
-    from pboot.aio.pytest_plugin import FreePortFactory
+    from pboot_web.aio.pytest_plugin import FreePortFactory
 
 AnyIPAddressFamily = Literal[
     AddressFamily.AF_UNSPEC, AddressFamily.AF_INET, AddressFamily.AF_INET6
@@ -1379,7 +1379,7 @@ class TestTCPListener:
         mock_socket_instance.bind.side_effect = raise_oserror
         asynclib = get_async_backend()
         with (
-            patch("pboot.aio._core._sockets.socket") as mock_anyio_sockets,
+            patch("pboot_web.aio._core._sockets.socket") as mock_anyio_sockets,
             patch.object(
                 asynclib, "create_tcp_listener", return_value=MagicMock(SocketListener)
             ),
@@ -3285,14 +3285,14 @@ class TestConnectedUNIXDatagramSocket:
 
 
 async def test_tcp_connectable(mocker: MockerFixture) -> None:
-    mock_connect_tcp = mocker.patch("pboot.aio._core._sockets.connect_tcp")
+    mock_connect_tcp = mocker.patch("pboot_web.aio._core._sockets.connect_tcp")
     connectable = TCPConnectable("localhost", 1234)
     await connectable.connect()
     mock_connect_tcp.assert_called_once_with("localhost", 1234)
 
 
 async def test_unix_connectable(mocker: MockerFixture) -> None:
-    mock_connect_tcp = mocker.patch("pboot.aio._core._sockets.connect_unix")
+    mock_connect_tcp = mocker.patch("pboot_web.aio._core._sockets.connect_unix")
     connectable = UNIXConnectable("/foo/bar")
     await connectable.connect()
     mock_connect_tcp.assert_called_once_with("/foo/bar")
@@ -3412,7 +3412,7 @@ async def test_connect_tcp_getaddrinfo_context() -> None:
     See https://github.com/agronholm/anyio/issues/815
     """
     with pytest.raises(socket.gaierror) as exc_info:
-        async with await connect_tcp("pboot.aio.invalid", 6666):
+        async with await connect_tcp("pboot_web.aio.invalid", 6666):
             pass
 
     assert exc_info.value.__context__ is None

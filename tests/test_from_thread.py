@@ -16,7 +16,7 @@ from unittest.mock import Mock
 import pytest
 from pytest import LogCaptureFixture
 
-from pboot.aio import (
+from pboot_web.aio import (
     CancelScope,
     Event,
     NoEventLoopError,
@@ -32,18 +32,18 @@ from pboot.aio import (
     to_thread,
     wait_all_tasks_blocked,
 )
-from pboot.aio._core._eventloop import current_async_library
-from pboot.aio.from_thread import (
+from pboot_web.aio._core._eventloop import current_async_library
+from pboot_web.aio.from_thread import (
     BlockingPortal,
     BlockingPortalProvider,
     start_blocking_portal,
 )
-from pboot.aio.lowlevel import EventLoopToken, checkpoint, current_token
+from pboot_web.aio.lowlevel import EventLoopToken, checkpoint, current_token
 
 from .conftest import asyncio_params, return_non_coro_awaitable
 
 if TYPE_CHECKING:
-    from pboot.aio.abc import TaskStatus
+    from pboot_web.aio.abc import TaskStatus
 
 if sys.version_info < (3, 11):
     from exceptiongroup import ExceptionGroup
@@ -357,7 +357,7 @@ class TestRunSyncFromThread:
 
 @pytest.mark.parametrize("close_during_schedule", [False, True])
 def test_run_sync_soon_closed_event_loop(close_during_schedule: bool) -> None:
-    from pboot.aio._backends._asyncio import AsyncIOBackend
+    from pboot_web.aio._backends._asyncio import AsyncIOBackend
 
     loop = asyncio.new_event_loop()
     callback = Mock()

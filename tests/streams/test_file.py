@@ -7,11 +7,11 @@ import pytest
 from _pytest.fixtures import SubRequest
 from _pytest.tmpdir import TempPathFactory
 
-from pboot.aio import CancelScope, ClosedResourceError, EndOfStream, get_cancelled_exc_class
-from pboot.aio.streams.file import FileReadStream, FileStreamAttribute, FileWriteStream
+from pboot_web.aio import CancelScope, ClosedResourceError, EndOfStream, get_cancelled_exc_class
+from pboot_web.aio.streams.file import FileReadStream, FileStreamAttribute, FileWriteStream
 
 if TYPE_CHECKING:
-    from pboot.aio.abc import ByteReceiveStream
+    from pboot_web.aio.abc import ByteReceiveStream
 
 
 class TestFileReadStream:

@@ -5,7 +5,7 @@ from typing import Any
 
 import pytest
 
-from pboot.aio import TypedAttributeProvider, TypedAttributeSet, typed_attribute
+from pboot_web.aio import TypedAttributeProvider, TypedAttributeSet, typed_attribute
 
 
 class DummyAttributeProvider(TypedAttributeProvider):

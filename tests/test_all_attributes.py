@@ -7,15 +7,15 @@ from types import FunctionType
 
 import pytest
 
-import pboot.aio as anyio
+import pboot_web.aio as anyio
 def test_all_attributes() -> None:
     """
     Check that all exported functions and classes of all public modules are present in
     the __all__ attribute of the module.
 
     """
-    for _finder, name, ispkg in pkgutil.walk_packages(anyio.__path__, "pboot.aio."):
-        if ispkg or "._" in name or name == "pboot.aio.pytest_plugin":
+    for _finder, name, ispkg in pkgutil.walk_packages(anyio.__path__, "pboot_web.aio."):
+        if ispkg or "._" in name or name == "pboot_web.aio.pytest_plugin":
             continue
 
         module = import_module(name)

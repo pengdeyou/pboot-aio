@@ -13,11 +13,11 @@ from contextlib import (
 if sys.version_info >= (3, 11):
     from typing import Self
 else:
-    from pboot.typing import Self
+    from pboot_web.typing import Self
 
 import pytest
 
-from pboot.aio import AsyncContextManagerMixin, ContextManagerMixin
+from pboot_web.aio import AsyncContextManagerMixin, ContextManagerMixin
 
 
 class DummyContextManager(ContextManagerMixin):
