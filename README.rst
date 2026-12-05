@@ -1,7 +1,7 @@
 pboot-aio
 =========
 
-The AnyIO_ 4.16.0 fork that ships with `pboot <https://gitee.com/pboot-org/pboot>`_.
+The AnyIO 4.16.0 fork that ships with `pboot <https://gitee.com/pboot-org/pboot>`_.
 The API is upstream's, imported from ``pboot.aio`` instead of ``anyio``:
 
 .. code-block:: python
