@@ -18,14 +18,14 @@ class BrokenResourceError(Exception):
 
 class BrokenWorkerProcess(Exception):
     """
-    Raised by :meth:`~anyio.to_process.run_sync` if the worker process terminates abruptly or
+    Raised by :meth:`~pboot.aio.to_process.run_sync` if the worker process terminates abruptly or
     otherwise misbehaves.
     """
 
 
 class BrokenWorkerInterpreter(Exception):
     """
-    Raised by :meth:`~anyio.to_interpreter.run_sync` if an unexpected exception is
+    Raised by :meth:`~pboot.aio.to_interpreter.run_sync` if an unexpected exception is
     raised in the subinterpreter.
     """
 
@@ -93,7 +93,7 @@ def iterate_exceptions(
 class DelimiterNotFound(Exception):
     """
     Raised during
-    :meth:`~anyio.streams.buffered.BufferedByteReceiveStream.receive_until` if the
+    :meth:`~pboot.aio.streams.buffered.BufferedByteReceiveStream.receive_until` if the
     maximum number of bytes has been read without the delimiter being found.
     """
 
@@ -112,8 +112,8 @@ class EndOfStream(Exception):
 class IncompleteRead(Exception):
     """
     Raised during
-    :meth:`~anyio.streams.buffered.BufferedByteReceiveStream.receive_exactly` or
-    :meth:`~anyio.streams.buffered.BufferedByteReceiveStream.receive_until` if the
+    :meth:`~pboot.aio.streams.buffered.BufferedByteReceiveStream.receive_exactly` or
+    :meth:`~pboot.aio.streams.buffered.BufferedByteReceiveStream.receive_until` if the
     connection is closed before the requested amount of bytes has been read.
     """
 
@@ -125,7 +125,7 @@ class IncompleteRead(Exception):
 
 class TypedAttributeLookupError(LookupError):
     """
-    Raised by :meth:`~anyio.TypedAttributeProvider.extra` when the given typed attribute
+    Raised by :meth:`~pboot.aio.TypedAttributeProvider.extra` when the given typed attribute
     is not found and no default value has been given.
     """
 

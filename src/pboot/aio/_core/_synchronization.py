@@ -53,7 +53,7 @@ class CapacityLimiterStatistics:
 class LockStatistics:
     """
     :ivar bool locked: flag indicating if this lock is locked or not
-    :ivar ~anyio.TaskInfo owner: task currently holding the lock (or ``None`` if the
+    :ivar ~pboot.aio.TaskInfo owner: task currently holding the lock (or ``None`` if the
         lock is not held by any task)
     :ivar int tasks_waiting: number of tasks waiting on :meth:`~.Lock.acquire`
     """
@@ -67,7 +67,7 @@ class LockStatistics:
 class ConditionStatistics:
     """
     :ivar int tasks_waiting: number of tasks blocked on :meth:`~.Condition.wait`
-    :ivar ~anyio.LockStatistics lock_statistics: statistics of the underlying
+    :ivar ~pboot.aio.LockStatistics lock_statistics: statistics of the underlying
         :class:`~.Lock`
     """
 
@@ -186,7 +186,7 @@ class Lock:
         """
         Acquire the lock, without blocking.
 
-        :raises ~anyio.WouldBlock: if the operation would block
+        :raises ~pboot.aio.WouldBlock: if the operation would block
 
         """
         raise NotImplementedError
@@ -247,7 +247,7 @@ class LockAdapter(Lock):
         """
         Acquire the lock, without blocking.
 
-        :raises ~anyio.WouldBlock: if the operation would block
+        :raises ~pboot.aio.WouldBlock: if the operation would block
 
         """
         self._lock.acquire_nowait()
@@ -306,7 +306,7 @@ class Condition:
         """
         Acquire the underlying lock, without blocking.
 
-        :raises ~anyio.WouldBlock: if the operation would block
+        :raises ~pboot.aio.WouldBlock: if the operation would block
 
         """
         self._lock.acquire_nowait()
@@ -443,7 +443,7 @@ class Semaphore:
         """
         Acquire the underlying lock, without blocking.
 
-        :raises ~anyio.WouldBlock: if the operation would block
+        :raises ~pboot.aio.WouldBlock: if the operation would block
 
         """
         raise NotImplementedError
@@ -589,7 +589,7 @@ class CapacityLimiter:
         Acquire a token for the current task without waiting for one to become
         available.
 
-        :raises ~anyio.WouldBlock: if there are no tokens available for borrowing
+        :raises ~pboot.aio.WouldBlock: if there are no tokens available for borrowing
 
         """
         raise NotImplementedError
@@ -599,7 +599,7 @@ class CapacityLimiter:
         Acquire a token without waiting for one to become available.
 
         :param borrower: the entity borrowing a token
-        :raises ~anyio.WouldBlock: if there are no tokens available for borrowing
+        :raises ~pboot.aio.WouldBlock: if there are no tokens available for borrowing
 
         """
         raise NotImplementedError

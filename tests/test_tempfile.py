@@ -73,7 +73,7 @@ class TestSpooledTemporaryFile:
             await stf.write(b"hello world")
             await stf.seek(5)
             with CancelScope() as scope:
-                with patch("anyio._core._tempfile.tempfile.TemporaryFile", create):
+                with patch("pboot.aio._core._tempfile.tempfile.TemporaryFile", create):
                     await stf.rollover()
 
             assert stf._rolled
@@ -183,7 +183,7 @@ class TestTemporaryDirectory:
             return directory
 
         with CancelScope() as scope:
-            with patch("anyio._core._tempfile.tempfile.TemporaryDirectory", create):
+            with patch("pboot.aio._core._tempfile.tempfile.TemporaryDirectory", create):
                 async with manager:
                     await checkpoint()
 

@@ -63,11 +63,25 @@ include = ["src", "tests", "README.rst", "CHANGES.md", "LICENSE.md", "pyproject.
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
-addopts = "-ra"
+addopts = [
+    "-rsfE",
+    "--tb=short",
+    "--strict-config",
+    "--strict-markers",
+    "-p", "pboot_aio",
+    "-p", "pytest_mock",
+    "-p", "timeout",
+    "-p", "no:asyncio",
+    "-p", "no:trio",
+]
+anyio_mode = "auto"
+timeout = "20"
+xfail_strict = true
 filterwarnings = [
     "error",
-    "ignore::DeprecationWarning:test_streams",
+    "ignore:unclosed transport <_ProactorSocketTransport.*:ResourceWarning",
+    "ignore:Module globals; __loader__ != __spec__.loader:DeprecationWarning:",
 ]
 markers = [
-    "network: marks tests that require network access",
+    "network: marks tests as requiring Internet access",
 ]

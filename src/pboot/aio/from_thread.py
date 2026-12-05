@@ -555,7 +555,7 @@ class BlockingPortalProvider:
     there will be exactly one blocking portal running in this context as long as at
     least one thread has entered this context manager.
 
-    The parameters are the same as for :func:`~anyio.run`.
+    The parameters are the same as for :func:`~pboot.aio.run`.
 
     :param backend: name of the backend
     :param backend_options: backend options
@@ -613,7 +613,7 @@ def start_blocking_portal(
     """
     Start a new event loop in a new thread and run a blocking portal in its main task.
 
-    The parameters are the same as for :func:`~anyio.run`.
+    The parameters are the same as for :func:`~pboot.aio.run`.
 
     :param backend: name of the backend
     :param backend_options: backend options

@@ -97,9 +97,9 @@ class BufferedByteReceiveStream(ByteReceiveStream):
 
         :param nbytes: the number of bytes to read
         :return: the bytes read
-        :raises ~anyio.IncompleteRead: if the stream was closed before the requested
+        :raises ~pboot.aio.IncompleteRead: if the stream was closed before the requested
             amount of bytes could be read from the stream
-        :raises ~anyio.ClosedResourceError: if this stream has been explicitly closed
+        :raises ~pboot.aio.ClosedResourceError: if this stream has been explicitly closed
 
         """
         if self._closed:
@@ -128,13 +128,13 @@ class BufferedByteReceiveStream(ByteReceiveStream):
 
         :param delimiter: the marker to look for in the stream
         :param max_bytes: maximum number of bytes that will be read before raising
-            :exc:`~anyio.DelimiterNotFound`
+            :exc:`~pboot.aio.DelimiterNotFound`
         :return: the bytes read (not including the delimiter)
-        :raises ~anyio.IncompleteRead: if the stream was closed before the delimiter
+        :raises ~pboot.aio.IncompleteRead: if the stream was closed before the delimiter
             was found
-        :raises ~anyio.DelimiterNotFound: if the delimiter is not found within the
+        :raises ~pboot.aio.DelimiterNotFound: if the delimiter is not found within the
             bytes read up to the maximum allowed
-        :raises ~anyio.ClosedResourceError: if this stream has been explicitly closed
+        :raises ~pboot.aio.ClosedResourceError: if this stream has been explicitly closed
 
         """
         if self._closed:

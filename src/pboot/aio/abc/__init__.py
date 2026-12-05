@@ -52,12 +52,12 @@ if TYPE_CHECKING or not install_lazy_importer():
     fix_package_names()
     set_deprecated_aliases(
         {
-            "CapacityLimiter": "anyio.CapacityLimiter",
-            "Condition": "anyio.Condition",
-            "Event": "anyio.Event",
-            "Lock": "anyio.Lock",
-            "Semaphore": "anyio.Semaphore",
-            "CancelScope": "anyio.CancelScope",
-            "BlockingPortal": "anyio.from_thread.BlockingPortal",
+            "CapacityLimiter": "pboot.aio.CapacityLimiter",
+            "Condition": "pboot.aio.Condition",
+            "Event": "pboot.aio.Event",
+            "Lock": "pboot.aio.Lock",
+            "Semaphore": "pboot.aio.Semaphore",
+            "CancelScope": "pboot.aio.CancelScope",
+            "BlockingPortal": "pboot.aio.from_thread.BlockingPortal",
         }
     )

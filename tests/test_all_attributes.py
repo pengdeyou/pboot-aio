@@ -14,8 +14,8 @@ def test_all_attributes() -> None:
     the __all__ attribute of the module.
 
     """
-    for _finder, name, ispkg in pkgutil.walk_packages(anyio.__path__, "anyio."):
-        if ispkg or "._" in name or name == "anyio.pytest_plugin":
+    for _finder, name, ispkg in pkgutil.walk_packages(anyio.__path__, "pboot.aio."):
+        if ispkg or "._" in name or name == "pboot.aio.pytest_plugin":
             continue
 
         module = import_module(name)

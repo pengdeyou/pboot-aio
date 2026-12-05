@@ -538,7 +538,7 @@ class TestTLSListener:
                 records = [
                     record
                     for record in caplog.records
-                    if record.name == "anyio.streams.tls"
+                    if record.name == "pboot.aio.streams.tls"
                 ]
                 assert len(records) == 1
                 logged_exc_info = records[0].exc_info

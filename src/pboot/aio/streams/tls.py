@@ -330,7 +330,7 @@ class TLSListener(Listener[TLSStream]):
     :param ssl_context: the SSL context object
     :param standard_compatible: a flag passed through to :meth:`TLSStream.wrap`
     :param handshake_timeout: time limit for the TLS handshake
-        (passed to :func:`~anyio.fail_after`)
+        (passed to :func:`~pboot.aio.fail_after`)
     """
 
     listener: Listener[Any]

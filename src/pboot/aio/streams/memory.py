@@ -90,10 +90,10 @@ class MemoryObjectReceiveStream(ObjectReceiveStream[T_co], Generic[T_co]):
         Receive the next item if it can be done without waiting.
 
         :return: the received item
-        :raises ~anyio.ClosedResourceError: if this send stream has been closed
-        :raises ~anyio.EndOfStream: if the buffer is empty and this stream has been
+        :raises ~pboot.aio.ClosedResourceError: if this send stream has been closed
+        :raises ~pboot.aio.EndOfStream: if the buffer is empty and this stream has been
             closed from the sending end
-        :raises ~anyio.WouldBlock: if there are no items in the buffer and no tasks
+        :raises ~pboot.aio.WouldBlock: if there are no items in the buffer and no tasks
             waiting to send
 
         """
@@ -226,10 +226,10 @@ class MemoryObjectSendStream(ObjectSendStream[T_contra], Generic[T_contra]):
         Send an item immediately if it can be done without waiting.
 
         :param item: the item to send
-        :raises ~anyio.ClosedResourceError: if this send stream has been closed
-        :raises ~anyio.BrokenResourceError: if the stream has been closed from the
+        :raises ~pboot.aio.ClosedResourceError: if this send stream has been closed
+        :raises ~pboot.aio.BrokenResourceError: if the stream has been closed from the
             receiving end
-        :raises ~anyio.WouldBlock: if the buffer is full and there are no tasks waiting
+        :raises ~pboot.aio.WouldBlock: if the buffer is full and there are no tasks waiting
             to receive
 
         """
@@ -258,8 +258,8 @@ class MemoryObjectSendStream(ObjectSendStream[T_contra], Generic[T_contra]):
         buffer or the item can be sent directly to a receiver.
 
         :param item: the item to send
-        :raises ~anyio.ClosedResourceError: if this send stream has been closed
-        :raises ~anyio.BrokenResourceError: if the stream has been closed from the
+        :raises ~pboot.aio.ClosedResourceError: if this send stream has been closed
+        :raises ~pboot.aio.BrokenResourceError: if the stream has been closed from the
             receiving end
 
         """

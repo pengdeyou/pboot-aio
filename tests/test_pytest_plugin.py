@@ -20,7 +20,7 @@ pytestmark = [
     )
 ]
 
-pytest_args = "-v", "-p", "anyio", "-p", "no:asyncio", "-p", "no:trio"
+pytest_args = "-v", "-p", "pboot_aio", "-p", "no:asyncio", "-p", "no:trio"
 
 
 def test_plugin(testdir: Pytester) -> None:
@@ -771,7 +771,7 @@ def test_auto_mode_conflict_warning(testdir: Pytester) -> None:
         """
     )
 
-    result = testdir.runpytest("-p", "anyio")
+    result = testdir.runpytest("-p", "pboot_aio")
     result.assert_outcomes(passed=len(get_available_backends()))
     assert (
         "PytestConfigWarning: AnyIO auto mode has been enabled together with "

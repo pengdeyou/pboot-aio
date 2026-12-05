@@ -11,16 +11,17 @@ from types import ModuleType
 
 import pytest
 
+import pboot.aio as anyio
 import pboot.aio.abc
 from pboot.aio._lazyimport import _build_lazy_map
 
 DEPRECATIONS = {
-    "anyio.BrokenWorkerIntepreter": "anyio.BrokenWorkerInterpreter",
-    "anyio.abc.CapacityLimiter": "anyio.CapacityLimiter",
-    "anyio.abc.Condition": "anyio.Condition",
-    "anyio.abc.Event": "anyio.Event",
-    "anyio.abc.Lock": "anyio.Lock",
-    "anyio.abc.Semaphore": "anyio.Semaphore",
+    "pboot.aio.BrokenWorkerIntepreter": "pboot.aio.BrokenWorkerInterpreter",
+    "pboot.aio.abc.CapacityLimiter": "pboot.aio.CapacityLimiter",
+    "pboot.aio.abc.Condition": "pboot.aio.Condition",
+    "pboot.aio.abc.Event": "pboot.aio.Event",
+    "pboot.aio.abc.Lock": "pboot.aio.Lock",
+    "pboot.aio.abc.Semaphore": "pboot.aio.Semaphore",
 }
 SUBMODULES = (
     "abc",
@@ -38,7 +39,7 @@ SUBMODULES = (
 @pytest.mark.timeout(60)
 def test_sourceless_install(tmp_path: Path) -> None:
     """
-    Test how importing the anyio and anyio.abc packages works in a sourceless (.py files
+    Test how importing the pboot.aio and pboot.aio.abc packages works in a sourceless (.py files
     compiled to .pyc and then removed) installation.
     """
 
@@ -70,7 +71,7 @@ def test_sourceless_install(tmp_path: Path) -> None:
     assert site_packages_path.is_dir()
 
     # Compile .py -> .pyc and then delete the original source file in the installed dir
-    anyio_package_path = site_packages_path / "anyio"
+    anyio_package_path = site_packages_path / "pboot" / "aio"
     assert anyio_package_path.is_dir()
     subprocess.run(
         [interpreter_path, "-m", "compileall", "-b", anyio_package_path], check=True
@@ -86,6 +87,7 @@ def test_sourceless_install(tmp_path: Path) -> None:
     import sys
     import warnings
 
+    import pboot.aio as anyio
     import pboot.aio.abc
 
     deprecated_items = {list(DEPRECATIONS)!r}
@@ -93,10 +95,10 @@ def test_sourceless_install(tmp_path: Path) -> None:
     result = {{
         "deprecations": deprecations,
         "modulenames": {{
-            "anyio.sleep": anyio.sleep.__module__,
-            "anyio.CancelScope": anyio.CancelScope.__module__,
-            "anyio.abc.CancelScope": anyio.abc.CancelScope.__module__,
-            "anyio.abc.UDPSocket": anyio.abc.UDPSocket.__module__,
+            "pboot.aio.sleep": anyio.sleep.__module__,
+            "pboot.aio.CancelScope": anyio.CancelScope.__module__,
+            "pboot.aio.abc.CancelScope": anyio.abc.CancelScope.__module__,
+            "pboot.aio.abc.UDPSocket": anyio.abc.UDPSocket.__module__,
         }},
     }}
 
@@ -114,7 +116,7 @@ def test_sourceless_install(tmp_path: Path) -> None:
     """)
 
     # Collect the module names of sample functions and classes and make sure they have
-    # been changed to the containing module (anyio or anyio.abc)
+    # been changed to the containing module (pboot.aio or pboot.aio.abc)
     # script_path = Path(__file__).parent / "samplescript.py"
     # assert script_path.is_file()
     process = subprocess.run(
@@ -125,10 +127,10 @@ def test_sourceless_install(tmp_path: Path) -> None:
     )
     result = json.loads(process.stdout.decode("utf-8"))
     assert result["modulenames"] == {
-        "anyio.sleep": "anyio",
-        "anyio.CancelScope": "anyio",
-        "anyio.abc.CancelScope": "anyio",
-        "anyio.abc.UDPSocket": "anyio.abc",
+        "pboot.aio.sleep": "pboot.aio",
+        "pboot.aio.CancelScope": "pboot.aio",
+        "pboot.aio.abc.CancelScope": "pboot.aio",
+        "pboot.aio.abc.UDPSocket": "pboot.aio.abc",
     }
     assert result["deprecations"] == DEPRECATIONS
 
@@ -170,10 +172,10 @@ def test_submodule_access_without_direct_import() -> None:
 
 @pytest.mark.filterwarnings("ignore::DeprecationWarning")
 def test_package_names() -> None:
-    assert anyio.sleep.__module__ == "anyio"
-    assert anyio.CancelScope.__module__ == "anyio"
-    assert anyio.abc.CancelScope.__module__ == "anyio"  # type: ignore[attr-defined]
-    assert anyio.abc.UDPSocket.__module__ == "anyio.abc"
+    assert anyio.sleep.__module__ == "pboot.aio"
+    assert anyio.CancelScope.__module__ == "pboot.aio"
+    assert anyio.abc.CancelScope.__module__ == "pboot.aio"  # type: ignore[attr-defined]
+    assert anyio.abc.UDPSocket.__module__ == "pboot.aio.abc"
 
 
 def test_dir() -> None:

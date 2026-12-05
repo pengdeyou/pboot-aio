@@ -137,7 +137,7 @@ def fail_at(
     :param shield: ``True`` to shield the cancel scope from external cancellation
     :param reason: explanation for timeout to add to the message of a raised `TimeoutError`
     :return: a context manager that yields a cancel scope
-    :rtype: :class:`~typing.ContextManager`\\[:class:`~anyio.CancelScope`\\]
+    :rtype: :class:`~typing.ContextManager`\\[:class:`~pboot.aio.CancelScope`\\]
     :raises NoEventLoopError: if no supported asynchronous event loop is running in the
         current thread
 
@@ -168,7 +168,7 @@ def fail_after(
     :param shield: ``True`` to shield the cancel scope from external cancellation
     :param reason: explanation for timeout to add to the message of a raised `TimeoutError`
     :return: a context manager that yields a cancel scope
-    :rtype: :class:`~typing.ContextManager`\\[:class:`~anyio.CancelScope`\\]
+    :rtype: :class:`~typing.ContextManager`\\[:class:`~pboot.aio.CancelScope`\\]
     :raises NoEventLoopError: if no supported asynchronous event loop is running in the
         current thread
 

@@ -43,10 +43,10 @@ class UnreliableObjectReceiveStream(
         """
         Receive the next item.
 
-        :raises ~anyio.ClosedResourceError: if the receive stream has been explicitly
+        :raises ~pboot.aio.ClosedResourceError: if the receive stream has been explicitly
             closed
-        :raises ~anyio.EndOfStream: if this stream has been closed from the other end
-        :raises ~anyio.BrokenResourceError: if this stream has been rendered unusable
+        :raises ~pboot.aio.EndOfStream: if this stream has been closed from the other end
+        :raises ~pboot.aio.BrokenResourceError: if this stream has been rendered unusable
             due to external causes
         """
 
@@ -67,9 +67,9 @@ class UnreliableObjectSendStream(
         Send an item to the peer(s).
 
         :param item: the item to send
-        :raises ~anyio.ClosedResourceError: if the send stream has been explicitly
+        :raises ~pboot.aio.ClosedResourceError: if the send stream has been explicitly
             closed
-        :raises ~anyio.BrokenResourceError: if this stream has been rendered unusable
+        :raises ~pboot.aio.BrokenResourceError: if this stream has been rendered unusable
             due to external causes
         """
 
@@ -146,7 +146,7 @@ class ByteReceiveStream(AsyncResource, TypedAttributeProvider):
             integer)
         :return: the received bytes
         :raises ValueError: if ``max_bytes`` is less than 1
-        :raises ~anyio.EndOfStream: if this stream has been closed from the other end
+        :raises ~pboot.aio.EndOfStream: if this stream has been closed from the other end
         """
 
 

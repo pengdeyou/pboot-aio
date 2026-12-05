@@ -174,7 +174,7 @@ async def connect_tcp(
     :param local_port: the local port to bind to (requires ``local_host`` to also be
         set)
     :param tls: ``True`` to do a TLS handshake with the connected stream and return a
-        :class:`~anyio.streams.tls.TLSStream` instead
+        :class:`~pboot.aio.streams.tls.TLSStream` instead
     :param ssl_context: the SSL context object to use (if omitted, a default context is
         created)
     :param tls_standard_compatible: If ``True``, performs the TLS shutdown handshake
@@ -714,9 +714,9 @@ def wait_socket_readable(sock: socket.socket) -> Awaitable[None]:
         level constructs like socket streams!
 
     :param sock: a socket object
-    :raises ~anyio.ClosedResourceError: if the socket was closed while waiting for the
+    :raises ~pboot.aio.ClosedResourceError: if the socket was closed while waiting for the
         socket to become readable
-    :raises ~anyio.BusyResourceError: if another task is already waiting for the socket
+    :raises ~pboot.aio.BusyResourceError: if another task is already waiting for the socket
         to become readable
     :raises NoEventLoopError: if no supported asynchronous event loop is running in the
         current thread
@@ -740,9 +740,9 @@ def wait_socket_writable(sock: socket.socket) -> Awaitable[None]:
         level constructs like socket streams!
 
     :param sock: a socket object
-    :raises ~anyio.ClosedResourceError: if the socket was closed while waiting for the
+    :raises ~pboot.aio.ClosedResourceError: if the socket was closed while waiting for the
         socket to become writable
-    :raises ~anyio.BusyResourceError: if another task is already waiting for the socket
+    :raises ~pboot.aio.BusyResourceError: if another task is already waiting for the socket
         to become writable
     :raises NoEventLoopError: if no supported asynchronous event loop is running in the
         current thread
@@ -773,9 +773,9 @@ def wait_readable(obj: FileDescriptorLike) -> Awaitable[None]:
         level constructs like socket streams!
 
     :param obj: an object with a ``.fileno()`` method or an integer handle
-    :raises ~anyio.ClosedResourceError: if the object was closed while waiting for the
+    :raises ~pboot.aio.ClosedResourceError: if the object was closed while waiting for the
         object to become readable
-    :raises ~anyio.BusyResourceError: if another task is already waiting for the object
+    :raises ~pboot.aio.BusyResourceError: if another task is already waiting for the object
         to become readable
     :raises NoEventLoopError: if no supported asynchronous event loop is running in the
         current thread
@@ -789,9 +789,9 @@ def wait_writable(obj: FileDescriptorLike) -> Awaitable[None]:
     Wait until the given object can be written to.
 
     :param obj: an object with a ``.fileno()`` method or an integer handle
-    :raises ~anyio.ClosedResourceError: if the object was closed while waiting for the
+    :raises ~pboot.aio.ClosedResourceError: if the object was closed while waiting for the
         object to become writable
-    :raises ~anyio.BusyResourceError: if another task is already waiting for the object
+    :raises ~pboot.aio.BusyResourceError: if another task is already waiting for the object
         to become writable
     :raises NoEventLoopError: if no supported asynchronous event loop is running in the
         current thread
@@ -811,7 +811,7 @@ def notify_closing(obj: FileDescriptorLike) -> None:
     Call this before closing a file descriptor (on Unix) or socket (on
     Windows). This will cause any `wait_readable` or `wait_writable`
     calls on the given object to immediately wake up and raise
-    `~anyio.ClosedResourceError`.
+    `~pboot.aio.ClosedResourceError`.
 
     This doesn't actually close the object – you still have to do that
     yourself afterwards. Also, you want to be careful to make sure no

@@ -15,6 +15,7 @@ import pytest
 from pytest_mock import MockerFixture
 
 import pboot.aio.to_thread
+import pboot.aio as anyio
 from pboot.aio import (
     CapacityLimiter,
     Event,

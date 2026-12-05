@@ -1379,7 +1379,7 @@ class TestTCPListener:
         mock_socket_instance.bind.side_effect = raise_oserror
         asynclib = get_async_backend()
         with (
-            patch("anyio._core._sockets.socket") as mock_anyio_sockets,
+            patch("pboot.aio._core._sockets.socket") as mock_anyio_sockets,
             patch.object(
                 asynclib, "create_tcp_listener", return_value=MagicMock(SocketListener)
             ),
@@ -3285,14 +3285,14 @@ class TestConnectedUNIXDatagramSocket:
 
 
 async def test_tcp_connectable(mocker: MockerFixture) -> None:
-    mock_connect_tcp = mocker.patch("anyio._core._sockets.connect_tcp")
+    mock_connect_tcp = mocker.patch("pboot.aio._core._sockets.connect_tcp")
     connectable = TCPConnectable("localhost", 1234)
     await connectable.connect()
     mock_connect_tcp.assert_called_once_with("localhost", 1234)
 
 
 async def test_unix_connectable(mocker: MockerFixture) -> None:
-    mock_connect_tcp = mocker.patch("anyio._core._sockets.connect_unix")
+    mock_connect_tcp = mocker.patch("pboot.aio._core._sockets.connect_unix")
     connectable = UNIXConnectable("/foo/bar")
     await connectable.connect()
     mock_connect_tcp.assert_called_once_with("/foo/bar")
@@ -3412,7 +3412,7 @@ async def test_connect_tcp_getaddrinfo_context() -> None:
     See https://github.com/agronholm/anyio/issues/815
     """
     with pytest.raises(socket.gaierror) as exc_info:
-        async with await connect_tcp("anyio.invalid", 6666):
+        async with await connect_tcp("pboot.aio.invalid", 6666):
             pass
 
     assert exc_info.value.__context__ is None

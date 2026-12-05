@@ -12,3 +12,11 @@
     host name is not pure ASCII, so plain sockets need nothing extra.
 -   The pytest plugin registers as ``pboot_aio`` and keeps the upstream fixture
     and marker names (``anyio_backend``, ``anyio_backend_name``, ...).
+
+### Test status
+
+The upstream suite runs unchanged against this fork: 4342 passed, 409 skipped
+(5 xfailed). Eight tests fail on this machine and fail identically against
+upstream AnyIO here — they all depend on signal delivery
+(`open_signal_receiver`, a child process receiving `SIGTERM`, a child pytest
+receiving `SIGINT`), verified with a side-by-side probe against `anyio` 4.16.0.

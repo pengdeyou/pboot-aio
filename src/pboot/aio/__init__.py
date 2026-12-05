@@ -151,6 +151,6 @@ if TYPE_CHECKING or not install_lazy_importer():
     fix_package_names()
     set_deprecated_aliases(
         {
-            "BrokenWorkerIntepreter": "anyio.BrokenWorkerInterpreter",
+            "BrokenWorkerIntepreter": "pboot.aio.BrokenWorkerInterpreter",
         }
     )

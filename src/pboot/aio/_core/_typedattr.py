@@ -75,7 +75,7 @@ class TypedAttributeProvider:
             look for
         :param default: the value that should be returned if no value is found for the
             attribute
-        :raises ~anyio.TypedAttributeLookupError: if the search failed and no default
+        :raises ~pboot.aio.TypedAttributeLookupError: if the search failed and no default
             value was given
 
         """
