@@ -1,3 +1,14 @@
+## 4.16.1
+
+-   The pytest plugin's command line option is now ``--pboot-aio-mode`` and the
+    ini key ``pboot_aio_mode``, instead of upstream's ``--anyio-mode`` /
+    ``anyio_mode``. AnyIO's own pytest plugin registers the old names, and any
+    project that merely depends on ``httpx`` ships ``anyio`` as well, so keeping
+    them made ``pytest`` abort at startup with ``ValueError: option names
+    {'--anyio-mode'} already added``. Fixture and marker names
+    (``anyio_backend``, ``anyio_backend_name``, ``mark.anyio``) are unchanged,
+    so no test needs editing.
+
 ## 4.16.0
 
 -   Fork of AnyIO 4.16.0. The module lives at ``pboot.aio``; every public and

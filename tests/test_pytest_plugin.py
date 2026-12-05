@@ -693,7 +693,7 @@ def test_auto_mode(testdir: Pytester) -> None:
     testdir.makepyprojecttoml(
         """
         [tool.pytest.ini_options]
-        anyio_mode = "auto"
+        pboot_aio_mode = "auto"
         """
     )
     testdir.makepyfile(
@@ -727,7 +727,7 @@ def test_auto_mode_cmdline(testdir: Pytester) -> None:
             """
     )
 
-    result = testdir.runpytest(*pytest_args, "--anyio-mode=auto")
+    result = testdir.runpytest(*pytest_args, "--pboot-aio-mode=auto")
     result.assert_outcomes(passed=len(get_available_backends()))
 
 
@@ -735,7 +735,7 @@ def test_auto_mode_conflict_warning(testdir: Pytester) -> None:
     testdir.makepyprojecttoml(
         """
         [tool.pytest.ini_options]
-        anyio_mode = "auto"
+        pboot_aio_mode = "auto"
         asyncio_mode = "auto"
         asyncio_default_fixture_loop_scope = "function"
         """

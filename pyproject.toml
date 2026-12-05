@@ -1,6 +1,6 @@
 [project]
 name = "pboot-aio"
-version = "4.16.0"
+version = "4.16.1"
 description = "The AnyIO 4.16.0 fork that ships with pboot, under the pboot namespace."
 readme = "README.rst"
 license = "MIT"
@@ -74,7 +74,7 @@ addopts = [
     "-p", "no:asyncio",
     "-p", "no:trio",
 ]
-anyio_mode = "auto"
+pboot_aio_mode = "auto"
 timeout = "20"
 xfail_strict = true
 filterwarnings = [

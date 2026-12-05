@@ -85,16 +85,16 @@ def get_runner(
 
 
 def pytest_addoption(parser: pytest.Parser) -> None:
-    group = parser.getgroup("anyio")
+    group = parser.getgroup("pboot-aio")
     parser.addini(
-        "anyio_mode",
+        "pboot_aio_mode",
         default="strict",
         help='AnyIO plugin mode (either "strict" or "auto")',
     )
     group.addoption(
-        "--anyio-mode",
+        "--pboot-aio-mode",
         default=None,
-        dest="anyio_mode",
+        dest="pboot_aio_mode",
         help="""
         'auto'   - All async test functions will be handled by AnyIO pytest plugin
         'strict' - Disabling autoprocessing(useful when anyio tests
@@ -115,7 +115,7 @@ def pytest_configure(config: pytest.Config) -> None:
         "anyio: mark the (coroutine function) test to be run asynchronously via anyio.",
     )
     if (
-        _is_auto_mode(config, "anyio_mode")
+        _is_auto_mode(config, "pboot_aio_mode")
         and config.pluginmanager.has_plugin("asyncio")
         and _is_auto_mode(config, "asyncio_mode")
     ):
@@ -196,7 +196,7 @@ def pytest_pycollect_makeitem(
     if collector.istestfunction(obj, name):
         inner_func = obj.hypothesis.inner_test if hasattr(obj, "hypothesis") else obj
         if iscoroutinefunction(inner_func):
-            anyio_auto_mode = _is_auto_mode(collector.config, "anyio_mode")
+            anyio_auto_mode = _is_auto_mode(collector.config, "pboot_aio_mode")
             marker = collector.get_closest_marker("anyio")
             own_markers = getattr(obj, "pytestmark", ())
             if (
